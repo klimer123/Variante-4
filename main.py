@@ -74,6 +74,18 @@ def funcion_6(matriz):
 
         print(f"Columna {j + 1}: {suma_columna}")
 
+def funcion_16(matriz):
+    encontrada = False
+
+    for i in range(len(matriz)):
+        if 10 in matriz[i]:
+            print(f"Строка {i + 1}")
+            encontrada = True
+
+    if not encontrada:
+        print("Строки с числом 10 не найдены")
+
+
 
 def menu():
 
@@ -140,6 +152,7 @@ def menu():
                     print("a. Функция 1")
                     print("b. Функция 2")
                     print("c. Функция 6")
+                    print("d. Функция 16")
                     print("0. Назад")
 
                     funcion = input("Выберите функцию: ")
@@ -153,6 +166,8 @@ def menu():
                         mostrar_matriz(Matriz)
                     elif funcion == "c":
                         funcion_6(Matriz)
+                    elif funcion == "d":
+                        funcion_16(Matriz)
 
                     elif funcion == "0":
                         break
