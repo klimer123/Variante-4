@@ -40,11 +40,17 @@ def mostrar_matriz(matriz):
             print(numero, end="\t")
             
         print()
+
 def funcion_1(matriz):
     for i in range(len(matriz)):
         for j in range(len(matriz[i])):
             if matriz[i][j]<10:
                 matriz[i][j]=42
+
+def funcion_2(matriz):
+    for i in range(len(matriz)):
+        for j in range(len(matriz[i])):
+            matriz[i][j] = matriz[i][j] ** 2
 
 
 def menu():
@@ -110,11 +116,16 @@ def menu():
                  while True:
                     print("\n=== ВЫПОЛНЕНИЕ ФУНКЦИЙ ===")
                     print("a. Функция 1")
+                    print("b. Функция 2")
                     print("0. Назад")
 
                     funcion = input("Выберите функцию: ")
                     if funcion == "a":
                         funcion_1(Matriz)
+                        print("Resultado:")
+                        mostrar_matriz(Matriz)
+                    elif funcion == "b":
+                        funcion_2(Matriz)
                         print("Resultado:")
                         mostrar_matriz(Matriz)
 
