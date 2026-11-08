@@ -40,6 +40,12 @@ def mostrar_matriz(matriz):
             print(numero, end="\t")
             
         print()
+def funcion_1(matriz):
+    for i in range(len(matriz)):
+        for j in range(len(matriz[i])):
+            if matriz[i][j]<10:
+                matriz[i][j]=42
+
 
 def menu():
 
@@ -98,7 +104,26 @@ def menu():
                 mostrar_matriz(Matriz)
 
         elif opcion=='4':
-            print('Ejecutar Funciones')
+            if Matriz==None:
+                print('Debes de crear primero una matriz')
+            else:
+                 while True:
+                    print("\n=== ВЫПОЛНЕНИЕ ФУНКЦИЙ ===")
+                    print("a. Функция 1")
+                    print("0. Назад")
+
+                    funcion = input("Выберите функцию: ")
+                    if funcion == "a":
+                        funcion_1(Matriz)
+                        print("Resultado:")
+                        mostrar_matriz(Matriz)
+
+                    elif funcion == "0":
+                        break
+
+                    else:
+                        print("Opcion incorrecta")
+                    funcion = input("Выберите функцию: ")
 
         elif opcion=='5':
             print('saliendo...')
