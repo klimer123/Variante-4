@@ -10,6 +10,16 @@ def pedir_dimensiones():
         except ValueError:
             print('ERROR, Ingrese numeros enteros')
 
+def crear_manual(filas,columnas):
+    matriz= []
+    for i in range(filas):
+        fila=[]
+        for j in range(columnas):
+            numero=int(input(f'Elemento en la posicion [{i}]x[{j}]: '))
+            fila.append(numero)
+        matriz.append(fila)
+    return matriz
+
 def menu():
 
     filas= 0
@@ -31,7 +41,30 @@ def menu():
             Matriz=None
             print(f'Dimensiones guardadas {filas}x{columnas}')
         elif opcion=='2':
-            print('Crear matriz')
+            if filas == 0 or columnas == 0:
+                print('primero debes debes darle dimensiones a la matriz')
+            else:
+                while True:
+                    print("\n=== СОЗДАНИЕ МАССИВА ===")
+                    print("1. Вручную")
+                    print("2. Автоматически")
+                    print("0. Назад")
+                    tipo=input("Выберите пункт: ")
+                    if tipo== '1':
+                        Matriz=crear_manual(filas,columnas)
+                        print('Matriz creada correctamente')
+                        
+                        for filas in Matriz:
+                            print(filas) 
+
+                    elif tipo== '2':
+                        print('sera programado proximamente')
+                    elif tipo == '0':
+                        print('cerrando programa...')
+                        break
+                    else:
+                        print('Opccion Incorrecta')
+
         elif opcion=='3':
             print('Mostrar matriz')
         elif opcion=='4':
