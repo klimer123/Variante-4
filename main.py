@@ -1,3 +1,5 @@
+import random
+
 def pedir_dimensiones():
     while True:
         try:
@@ -16,6 +18,16 @@ def crear_manual(filas,columnas):
         fila=[]
         for j in range(columnas):
             numero=int(input(f'Elemento en la posicion [{i}]x[{j}]: '))
+            fila.append(numero)
+        matriz.append(fila)
+    return matriz
+
+def crear_automatico(filas,columnas):
+    matriz= []
+    for i in range(filas):
+        fila=[]
+        for j in range(columnas):
+            numero= random.randint(0,100)
             fila.append(numero)
         matriz.append(fila)
     return matriz
@@ -58,7 +70,12 @@ def menu():
                             print(filas) 
 
                     elif tipo== '2':
-                        print('sera programado proximamente')
+                        Matriz=crear_automatico(filas,columnas)
+                        print('Matriz creada correctamente')
+                                                
+                        for filas in Matriz:
+                            print(filas) 
+
                     elif tipo == '0':
                         print('cerrando programa...')
                         break
