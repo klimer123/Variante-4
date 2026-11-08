@@ -32,6 +32,15 @@ def crear_automatico(filas,columnas):
         matriz.append(fila)
     return matriz
 
+def mostrar_matriz(matriz):
+    print("\n=== СОЗДАННЫЙ МАССИВ ===")
+
+    for fila in matriz:
+        for numero in fila:
+            print(numero, end="\t")
+            
+        print()
+
 def menu():
 
     filas= 0
@@ -83,12 +92,18 @@ def menu():
                         print('Opccion Incorrecta')
 
         elif opcion=='3':
-            print('Mostrar matriz')
+            if Matriz is None:
+                print('Primero debes de crear una matriz')
+            else:
+                mostrar_matriz(Matriz)
+
         elif opcion=='4':
             print('Ejecutar Funciones')
+
         elif opcion=='5':
             print('saliendo...')
             break
+
         else:
             print('Ingrese un numero correcto')
 
