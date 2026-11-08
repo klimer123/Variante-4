@@ -53,6 +53,28 @@ def funcion_2(matriz):
             matriz[i][j] = matriz[i][j] ** 2
 
 
+def funcion_6(matriz):
+    print("\nSuma de las filas:")
+
+    for i in range(len(matriz)):
+        suma_fila = 0
+
+        for j in range(len(matriz[i])):
+            suma_fila += matriz[i][j]
+
+        print(f"Fila {i + 1}: {suma_fila}")
+
+    print("\nSuma de las columnas:")
+
+    for j in range(len(matriz[0])):
+        suma_columna = 0
+
+        for i in range(len(matriz)):
+            suma_columna += matriz[i][j]
+
+        print(f"Columna {j + 1}: {suma_columna}")
+
+
 def menu():
 
     filas= 0
@@ -117,6 +139,7 @@ def menu():
                     print("\n=== ВЫПОЛНЕНИЕ ФУНКЦИЙ ===")
                     print("a. Функция 1")
                     print("b. Функция 2")
+                    print("c. Функция 6")
                     print("0. Назад")
 
                     funcion = input("Выберите функцию: ")
@@ -128,6 +151,8 @@ def menu():
                         funcion_2(Matriz)
                         print("Resultado:")
                         mostrar_matriz(Matriz)
+                    elif funcion == "c":
+                        funcion_6(Matriz)
 
                     elif funcion == "0":
                         break
