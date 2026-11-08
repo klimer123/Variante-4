@@ -86,6 +86,24 @@ def funcion_16(matriz):
         print("Строки с числом 10 не найдены")
 
 
+def funcion_24(matriz):
+    maximo = matriz[0][0]
+    fila_max = 0
+    columna_max = 0
+
+    for i in range(len(matriz)):
+        for j in range(len(matriz[i])):
+            if matriz[i][j] > maximo:
+                maximo = matriz[i][j]
+                fila_max = i
+                columna_max = j
+
+    print("Максимальный элемент:", maximo)
+    print("Номер строки:", fila_max + 1)
+    print("Номер столбца:", columna_max + 1)
+
+
+
 
 def menu():
 
@@ -153,6 +171,7 @@ def menu():
                     print("b. Функция 2")
                     print("c. Функция 6")
                     print("d. Функция 16")
+                    print("e. Функция 24")
                     print("0. Назад")
 
                     funcion = input("Выберите функцию: ")
@@ -171,6 +190,8 @@ def menu():
 
                     elif funcion == "0":
                         break
+                    elif funcion == "e":
+                        funcion_24(Matriz)
 
                     else:
                         print("Opcion incorrecta")
